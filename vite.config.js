@@ -4,7 +4,8 @@ export default defineConfig({
     appType: 'spa',             //sirve index.html para cualquier ruta (SPA fallback)
     test: {
         globals: true,
-        enviroment: 'jsdom',
+        environment: 'jsdom',
+        setupFiles: ['./vitest.setup.js'],
         coverage : {
             provider: 'v8',
         },
