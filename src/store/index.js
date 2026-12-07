@@ -10,4 +10,6 @@ export const store = createStore({
     query: '',        // búsqueda actual (Día 4)
     page: 1,          // página actual (Día 4)
     totalPages: 0,    // total de páginas (Día 4)
+    character: null,  // Personaje individual para la vista de detalle
+    notFound: false,  // Flag especifica para el 404 de la API
 });
