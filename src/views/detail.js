@@ -127,6 +127,7 @@ function createSkeletonLoader() {
     `;
     return skeleton;
 }
+
 function createNotFoundState() {
     const container = document.createElement('div');
     container.className = 'not-found-state';
