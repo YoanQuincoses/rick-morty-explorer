@@ -5,7 +5,7 @@
 - **Recurso principal**: `/character`
 - **Autenticacion**: No requiere
 - **Limite de tasa**: 10 000 peticiones/dia por IP. Codigo 429 si se excede.
-- **Paginacion**: 20 items por paginas. Objeto info{count: , pages: , next: , prev: }.
+- **Paginacion**: 20 items por paginas. Objeto info{count: , pages: , next: , prev:}.
 
 ### Endpoint que usare:
 - **Listado**: `GET /character?page={page}` (si no se especifica pagina, se usa la 1).
