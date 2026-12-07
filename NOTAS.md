@@ -105,3 +105,21 @@
 ### Event Delegation
 - `AbortController` en la vista: antes de una nueva peticion (busqueda), se aborta la anterior.
 - El cleanup devuelto al `router` tambien aborta la peticion en vuelo al navegar fuera.
+
+------------------------------------------------------------------------
+---------------------------------DIA CINCO------------------------------
+## 7. Desiciones del Dia 5 (Vista de Detalle)
+
+### Manejo del 404
+- La API devuelve 404 para IDs inexistentes. El servicio `api.js` lo convierte en un error con `code: 'NOT_FOUND'`.
+- La vista lo trata como un estado especifico (`notFound: true`), no como un error generico.
+- Se muestra un mensaje claro ("Personaje no encontrado") y un enlace para volver.
+
+### Cancelacion de Peticiones
+- `AbortController` en el modulo de la vista. Se aborta la peticion anterior antes de iniciar una nueva.
+- El `cleanup` devuelto al router aborta la peticion en vuelo al navegar fuera.
+- Se comprueba `signal.aborted` despues del `await` para cubrir el aborto entre la respuesta y el parseo.
+
+### Renderizado
+- Todos los campos del personaje se renderizan con `createElement` + `textContent`.
+- Se usa `textContent` para los valores de `origin.name` y `location.name`, que pueden ser nulos.
