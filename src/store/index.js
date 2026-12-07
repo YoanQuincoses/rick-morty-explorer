@@ -1,8 +1,7 @@
 // src/store/index.js
 
 import { createStore } from './store.js';
-console.log("Index.js");
-console.log("*********************************************************");
+
 export const store = createStore({
     characters: [],   // personajes de la página actual (Día 4)
     favorites: [],    // IDs de favoritos (Día 6)

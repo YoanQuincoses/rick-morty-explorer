@@ -6,8 +6,7 @@
 //4-Traduce las rutas de texto a Regex para que el navegador las entienda rapido.
 //5-Pone los listeners para click y botones del navegador.
 //6-Mira en que URL esta el usuario ahora mismo y pinta la vista correspondiente.
-console.log("Router");
-console.log("*********************************************************");
+
 //Estado interno del modulo (Closure - Seman 2)
 let routes = [];                 //Lista de las rutas traducidas a RegExp por normalizeRoute
 let notFoundHandler = null;      //Guarda la funcion que dibuja la pantalla de error 404 pasada desde main.js
@@ -15,8 +14,6 @@ let container = null;            //Guarda el elemento del DOM donde se pinta tod
 let currentCleanup = null;       //Evita Memory Leaks; 
 
 export function createRouter(routeConfig, options = {}) {
-    console.log("createRoute(routeConfig, options):", routeConfig ,"|", options);
-    console.log("*********************************************************");
     // 1.Guardar configuracion
     container = options.container ?? document.querySelector('#app');
     notFoundHandler = options.notFound ?? ((el) => {
@@ -37,8 +34,6 @@ export function createRouter(routeConfig, options = {}) {
 //--------------------------------------------------------------------------------------
 
 function normalizeRoute(route) {
-    console.log("normalizeRoute:", `route: ${route}`);
-    console.log("*********************************************************");
     //route = {path: '/character/:id', handler: renderDetail}
     const keys = [];
     const pattern = (route.path
@@ -48,16 +43,12 @@ function normalizeRoute(route) {
             return '([^/]+)';                    //captura cualquier cosa excepto /
         });       
     const regex = new RegExp(`^${pattern}$`);   //anclar inicio y fin
-    console.log("normalizeRoute: return : ", { ...route, regex, keys });
-    console.log("*********************************************************");
     return { ...route, regex, keys };
 }
 
 //-------------------------------------------------------------------------------------
 
 function matchRoute(pathname) {
-    console.log("matchRoute(pathname) :", pathname);
-    console.log("*********************************************************");
     const path = pathname.replace(/\/+$/, '') || '/';
     
     for (const route of routes){
@@ -67,28 +58,20 @@ function matchRoute(pathname) {
         route.keys.forEach((key, index) => {
             params[key] = decodeURIComponent(result[index + 1]);
         });
-        console.log("return (matchRoute): ", {route, params});
-        console.log("*********************************************************");
         return {route, params};
     }
-    console.log("return (matchRoute): NULL");
-    console.log("*********************************************************");
     return null;
 }
 
 //--------------------------------------------------------------------------------------
 
 function parseQuery(search) {
-    console.log("parseQuery (search) : ", search);
-    console.log("*********************************************************");
     return Object.fromEntries(new URLSearchParams(search));
 }
 
 //--------------------------------------------------------------------------------------
 
 function resolve(pathname, search) {
-    console.log("resolve (pathname, search) : ", pathname," | ", search);
-    console.log("*********************************************************");
     // 1. Limpiar la vista anterior (desuscripciones, listeners, fetch en vuelo)
     if (typeof currentCleanup === 'function') {
         currentCleanup();
@@ -112,16 +95,12 @@ function resolve(pathname, search) {
 //-------------------------------------------------------------------------------------
 
 function handlePopState() {
-    console.log("handlePopState ()");
-    console.log("*********************************************************");
     resolve(window.location.pathname, window.location.search);
 }
 
 //-------------------------------------------------------------------------------------
 
 function handleDocumentClick(event) {
-    console.log("handleDocumentClick (event) : ", event);
-    console.log("*********************************************************");
     // Ignorar clicks que no son navegación SPA
     if (event.defaultPrevented) return;                    // otro handler ya lo manejó
     if (event.button !== 0) return;                        // solo click izquierdo
@@ -137,9 +116,6 @@ function handleDocumentClick(event) {
 //-------------------------------------------------------------------------------------
 
 export function navigate(path) {
-    console.log("navigate(path) : ", path);
-    console.log("*********************************************************");
-
     const url = new URL(path, window.location.origin);
     // No navegar si ya estamos ahí (evita renders innecesarios)
     if (url.pathname === window.location.pathname && url.search === window.location.search) {

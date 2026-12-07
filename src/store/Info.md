@@ -1,0 +1,1 @@
+Guarda los datos compartidos (como la lista de personajes, los favoritos, si esta cargando o si hay un error) para que cualquier parte de la app pueda leerlos y reaccionar (patron Pub/Sub)

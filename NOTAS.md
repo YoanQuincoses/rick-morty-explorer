@@ -37,8 +37,8 @@
 - **`services/storage.js`**: Probar `get`, `set` y `remove` con datos validos, JSON corrupto y claves inexistentes.
 - **`store/store.js`**: Probar que `setState` y `subscribe` notifican correctamente a los suscriptores.
 
---------------------------------------------------------------------------------
--------------------------------------DIA DOS------------------------------------
+-----------------------------------------------------------------------
+---------------------------------DIA DOS-------------------------------
 ## 4. Decisiones del Dia 2 (Router y Store)
 
 ### Router
@@ -65,3 +65,43 @@
 - Dia 5: AbortController en detalle (cancelar fetch al navegar).
 - Dia 6: favoritos con localStorage.
 - Dia 7: deploy + SPA Fallback en produccion. 
+
+------------------------------------------------------------------------
+---------------------------------DIA TRES-------------------------------
+## 5. Deciciones del dia 3 (Servicios)
+
+### api.js
+- `detchFromApi` centraliza: timeout(8s), cancelacion, y manejo de `reponse.ok`.
+- `404` se trata  como `NOT_FOUND` (la API lo usa para busquedas sin resultados).
+- `AbortError` se distingue entre cancelacion intencional (re-lanzar) y timeout (error `TIMEOUT`).
+- Se usa `AbortSignal.any` para combinar señal externa y timeout.
+
+### storage.js
+- Todas las operaciones envueltas en `try...catch` (MDN: SecurityError / QuotaExceededError).
+- Namespace `rick-morty-explorer:` para evitar colisiones.
+- `load` devuelve `fallback` si falla.
+
+### Tests (Configuración y Mocking)
+- **Entorno**: Se usa `environment: 'jsdom'` en `vite.config.js` para simular el navegador.
+- **Limpieza de estado (State Leakage)**: Se usa `afterEach(() => vi.restoreAllMocks())` en los archivos de test para restaurar funciones nativas (como `AbortSignal` o `console.error`) y evitar que un test afecte al siguiente.
+- **fetch**: Mockeado con `vi.fn()` en `beforeEach` dentro de `api.test.js`.
+- **localStorage**: Se centralizó su mock en `vitest.setup.js` para que esté disponible globalmente sin duplicar código en cada test. Se debe usar `window.localStorage` para interactuar con él.
+- **Timeout (Descubrimiento clave)**: `vi.useFakeTimers()` no funciona con `AbortSignal.timeout()` porque este último usa temporizadores nativos de `Node.js`. En su lugar, se usa `vi.spyOn(AbortSignal, 'timeout')` para interceptar la señal y dispararla manualmente con un `AbortController`.
+- **console.error**: Para testear que los errores se loguean correctamente, se debe usar `vi.spyOn(console, 'error').mockImplementation(() => {})`, de lo contrario, `Vitest` lanza un error indicando que no es un `espía (spy)`.
+
+------------------------------------------------------------------------
+---------------------------------DIA CUATRO-----------------------------
+## 6. Desiciones del Dia 4 (Vista de Listado)
+
+### Gestion de Estados
+- Se usa un unico estado derivado (`'loading' | 'error' | 'empty' | 'success'`) en lugar de booleanos anidados.
+- La carga inicial muestra skeleton; las recargas mantienen datos antiguos para evitar parpadeos.
+- `NOT_FOUND` (404 de la API) se trata como **estado vacio**, no como error.
+
+### Renderizado Seguro
+- **Nunca** se usa `innerHTML` con datos de la API.
+- Se usa `document.createElement()` y `textContent` para todos los datos dinamicos (previene XSS).
+
+### Event Delegation
+- `AbortController` en la vista: antes de una nueva peticion (busqueda), se aborta la anterior.
+- El cleanup devuelto al `router` tambien aborta la peticion en vuelo al navegar fuera.

@@ -1,0 +1,1 @@
+Esta carpeta guarda el codigo que escucha los cambios en la URL del navegador y decide que vista mostrar en pantalla sin recargar la pagina.

@@ -1,16 +1,10 @@
 // src/views/detail.js
 
 import { store } from '../store/index.js';
-console.log("Details");
-console.log("*********************************************************");
 export function renderDetail(container, { params }) {
-    console.log("renderDetail(container, {params}): ", container, "|", params);
-    console.log("*********************************************************");
     const unsubscribe = store.subscribe(render);
     
     function render() {
-        console.log("detail.render():");
-        console.log("*********************************************************");
         
         const state = store.getState();
         container.innerHTML = `
