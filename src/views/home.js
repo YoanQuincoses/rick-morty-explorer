@@ -2,6 +2,8 @@
 
 import { store } from '../store/index.js';
 import { getCharacters } from '../services/api.js';
+import { createCharacterCard } from '../components/characterCard.js';
+import { toggleFavorite } from '../store/index.js';
 
 // Variable de módulo para el AbortController de la petición actual
 let currentAbortController = null;
@@ -185,46 +187,33 @@ function createEmptyState(query) {
 function createCharacterList(characters) {
     const listContainer = document.createElement('div');
     listContainer.className = 'character-list';
-    
-    // 1. Crear la cuadrícula (grid)
     const grid = document.createElement('div');
     grid.className = 'character-grid';
-    grid.setAttribute('role', 'list'); // Accesibilidad
-    
-    // 2. Crear cada tarjeta de forma segura
+    grid.setAttribute('role', 'list');
     characters.forEach((character) => {
-        const card = document.createElement('article');
-        card.className = 'character-card';
-        card.setAttribute('role', 'listitem');
-        card.dataset.id = character.id; // Para event delegation
-        const img = document.createElement('img');
-        img.src = character.image;
-        img.alt = `Imagen de ${character.name}`; // Texto alternativo accesible
-        img.loading = 'lazy'; // Carga diferida de imágenes
-        card.appendChild(img);
-        const info = document.createElement('div');
-        info.className = 'character-info';
-        const name = document.createElement('h2');
-        name.textContent = character.name; // SEGURO: textContent, no innerHTML
-        info.appendChild(name);
-        const status = document.createElement('p');
-        status.textContent = `${character.status} - ${character.species}`;
-        info.appendChild(status);
-        card.appendChild(info);
-        grid.appendChild(card);
+        grid.appendChild(createCharacterCard(character));  // componente reutilizable
     });
-    // 3. Event delegation: un solo listener para todos los clicks en tarjetas
+    // UN SOLO listener para navegación y favoritos
     grid.addEventListener('click', (event) => {
-        const card = event.target.closest('.character-card');
+        // 1. ¿Click en botón de favorito?
+        const favBtn = event.target.closest('[data-action="toggle-favorite"]');
+        if (favBtn) {
+            event.stopPropagation();  // evitar que también navegue
+            const id = Number(favBtn.dataset.id);
+            const character = characters.find((c) => c.id === id);
+            if (character) toggleFavorite(character);
+            return;  // no seguir comprobando navegación
+        }
+        // 2. ¿Click en tarjeta (navegación)?
+        const card = event.target.closest('[data-action="navigate"]');
         if (!card) return;
         const characterId = card.dataset.id;
         if (!characterId) return;
-        // Navegar al detalle del personaje
         import('../router/router.js').then(({ navigate }) => {
-            navigate(`/character/${characterId}`);
+        navigate(`/character/${characterId}`);
         });
     });
-    listContainer.appendChild(grid);
+    listContainer.appendChild(grid);   
     // 4. Botón "Cargar más" (paginación simple)
     if (characters.length > 0) {
         const loadMoreBtn = document.createElement('button');
@@ -239,6 +228,7 @@ function createCharacterList(characters) {
     }
     return listContainer;
 }
+
 // Añade esto al final de tu archivo home.js
 function deriveViewState(state) {
     // 1. Si está cargando, mostramos el skeleton (incluso si ya había datos)

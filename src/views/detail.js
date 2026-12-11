@@ -2,8 +2,8 @@
 
 import { store } from '../store/index.js';
 import { getCharacterById } from '../services/api.js';
+import { isFavorite, toggleFavorite } from '../store/index.js';// Referencia al AbortController de la petición actual (scope del módulo)
 
-// Referencia al AbortController de la petición actual (scope del módulo)
 let currentAbortController = null;
 
 export function renderDetail(container, { params }) {
@@ -165,10 +165,21 @@ function createCharacterDetail(character) {
     // Información
     const info = document.createElement('div');
     info.className = 'character-detail-info';
+    // Nombre + botón de favorito en una fila
+    const titleRow = document.createElement('div');
+    titleRow.className = 'detail-title-row';
     const name = document.createElement('h1');
     name.textContent = character.name;
-    info.appendChild(name);
-    
+    titleRow.appendChild(name);
+    const favBtn = document.createElement('button');
+    favBtn.className = 'favorite-btn detail-favorite-btn';
+    favBtn.setAttribute('aria-pressed', String(isFavorite(character.id)));
+    favBtn.setAttribute('aria-label', `Marcar ${character.name} como favorito`);
+    favBtn.textContent = isFavorite(character.id) ? '★ Favorito' : '☆ Favorito';
+    favBtn.addEventListener('click', () => toggleFavorite(character));
+    titleRow.appendChild(favBtn);
+    info.appendChild(titleRow);
+
     // Campos de detalle (todos con textContent)
     const fields = [
         { label: 'Estado', value: character.status },
@@ -185,6 +196,7 @@ function createCharacterDetail(character) {
         p.appendChild(document.createTextNode(value));
         info.appendChild(p);
     });
+    
     container.appendChild(info);
     return container;
 }
