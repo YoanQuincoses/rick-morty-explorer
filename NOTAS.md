@@ -123,3 +123,24 @@
 ### Renderizado
 - Todos los campos del personaje se renderizan con `createElement` + `textContent`.
 - Se usa `textContent` para los valores de `origin.name` y `location.name`, que pueden ser nulos.
+
+------------------------------------------------------------------------
+---------------------------------DIA SEIS-------------------------------
+## 8. Decisiones del Día 6 (Favoritos)
+### Persistencia
+- Se guardan **objetos completos** (id, name, image, status, species) en lugar de solo IDs.
+- Ventaja: la vista `/favorites` es instantánea y funciona offline.
+- Trade-off: ocupa más espacio, pero el límite de 5MB no es problema para decenas de favoritos.
+- Clave en localStorage: `rick-morty-explorer:favorites`.
+- Hidratación al crear el store: `load('favorites', [])`.
+
+### Sincronización
+- El store pub/sub notifica a todas las vistas suscritas. No hay sincronización manual.
+- Al marcar/desmarcar en cualquier vista, todas las vistas montadas se re-renderizan.
+
+### Event Delegation con dos acciones
+- Un solo listener en el grid de home y favorites.
+- Primero comprueba `[data-action="toggle-favorite"]` (y hace `stopPropagation`).
+- Si no, comprueba `[data-action="navigate"]` (navega al detalle).
+### Accesibilidad
+- Botón de favorito con `aria-pressed` y `aria-label` descriptivo.
