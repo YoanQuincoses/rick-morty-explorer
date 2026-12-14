@@ -144,3 +144,56 @@
 - Si no, comprueba `[data-action="navigate"]` (navega al detalle).
 ### Accesibilidad
 - Botón de favorito con `aria-pressed` y `aria-label` descriptivo.
+
+
+------------------------------------------------------------------------
+---------------------------------DIA SIETE------------------------------
+## 9. Dia 7 - Deploy de prueba y pendientes 
+
+### URL de produccion (deploy de prueba)
+https://rick-morty-explorer-77e.pages.dev *(desplegado en Cloudflare Pages tras problemas con Netlify)*
+
+### Verificacion en produccion
+- [x] Home carga
+- [x] Recarga directa en /character/1 (SPA fallback OK gracias a public/_redirects)
+- [x] Navegación SPA (sin recarga)
+- [x] Búsqueda con loading/error/empty
+- [x] Favoritos persisten tras recargar
+- [x] 404 de app para rutas inexistentes
+- [x] Sin errores en consola
+
+###Pendientes para Semana 10
+**Día 1 (responsive + estados):**
+- [] Skeletons más pulidos (actualmente bloques grises básicos)
+- [] Grid responsive (1 col móvil, 2 tablet, 3-4 desktop)
+- [] Botón "Cargar más" centrado y con estilo
+- [] Revisar contraste de colores
+**Día 2 (accesibilidad):**
+- [] Focus visible en botones y links
+- [] `aria-live` para anunciar cambios de estado (loading/error)
+- [] Probar navegación solo con teclado
+- [] `alt` de imágenes revisado
+**Días 3-4 (tests):**
+- [] Tests de store (toggleFavorite, setState, subscribe)
+- [] Tests de router (matchRoute, params)
+- [] Tests de api (ya hay algunos del Día 3; ampliar timeout)
+- [] Cobertura ≥60% en lógica
+**Día 5 (README):**
+- [] README con arquitectura, decisiones, capturas
+- [] Sección "Qué aprendí"
+**Día 6 (deploy final):**
+- [] Conectar repo a Cloudflare Pages/Vercel (deploy automático en push)
+- [] Dominio final y verificación completa
+
+### Limitaciones conocidas (van al README)
+- Paginación en memoria: recargar vuelve a página 1 (no está en URL)
+- Sin scroll infinito (botón manual)
+- Sin tests de UI (solo lógica)
+- Sin i18n
+- Estilos básicos (se pulen en Semana 10)
+
+### Qué haría con más tiempo
+- `?page=2` en URL para deep linking de paginación
+- Scroll infinito con IntersectionObserver
+- Cache de páginas ya cargadas
+- Tests E2E con Playwright
