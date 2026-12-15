@@ -197,3 +197,30 @@ https://rick-morty-explorer-77e.pages.dev *(desplegado en Cloudflare Pages tras 
 - Scroll infinito con IntersectionObserver
 - Cache de páginas ya cargadas
 - Tests E2E con Playwright
+
+
+## 10. Día 1 Semana 10 — Pulido de estados y responsive
+
+### Sistema de diseño
+- CSS Custom Properties en `:root` (colores, espaciado 4px, radios, sombras, tipografía).
+- Fuente `system-ui` (0 requests de red).
+- Reset moderno con `box-sizing: border-box`.
+
+### Layout responsive (mobile first)
+- Grid: `repeat(auto-fill, minmax(220px, 1fr))` — se adapta sin media queries.
+- Header: columna en móvil, fila en `>=768px`.
+Detalle: 1 columna en móvil, 2 columnas (`300px 1fr`) en `>=768px`.
+
+### Prevención de CLS
+- Imágenes con `aspect-ratio: 1 / 1` + `object-fit: cover`.
+- Skeletons con las mismas dimensiones que las tarjetas reales.
+
+### Estados pulidos
+- Skeleton con animación `shimmer` (desactivada con `prefers-reduced-motion`).
+- Error, vacío y 404 en tarjetas centradas con sombra.
+- Botón "Cargar más" centrado, disabled con opacidad reducida mientras carga.
+
+### Accesibilidad base (se profundiza Día 2)
+- Touch targets >= 44x44px.
+- `:focus` visible en inputs.
+- `aria-pressed` sincronizado con estilo del botón de favorito.
