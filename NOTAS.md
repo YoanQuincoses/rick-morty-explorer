@@ -198,7 +198,8 @@ https://rick-morty-explorer-77e.pages.dev *(desplegado en Cloudflare Pages tras 
 - Cache de páginas ya cargadas
 - Tests E2E con Playwright
 
-
+------------------------------------------------------------------------
+---------------------------------DIA OCHO-------------------------------
 ## 10. Día 1 Semana 10 — Pulido de estados y responsive
 
 ### Sistema de diseño
@@ -224,3 +225,34 @@ Detalle: 1 columna en móvil, 2 columnas (`300px 1fr`) en `>=768px`.
 - Touch targets >= 44x44px.
 - `:focus` visible en inputs.
 - `aria-pressed` sincronizado con estilo del botón de favorito.
+
+------------------------------------------------------------------------
+---------------------------------DIA DIEZ-------------------------------
+## 11. Día 2 Semana 10 — Accesibilidad básica
+### Estructura semántica
+- `<main id="app" tabindex="-1">` para foco programático tras navegación.
+- Skip link como primer elemento enfocable.
+- `#sr-announcer` fuera de `#app` (`role="status"`, `aria-live="polite"`).
+- Formulario de búsqueda con `role="search"`, `<label> sr-only` y botón submit visible.
+
+### Tarjetas accesibles (bug corregido del Día 4-6)
+- La navegación es ahora un `<a href data-link>` real (focusable, Enter, anunciado como enlace).
+- El botón de favorito es hermano del enlace, no hijo (HTML válido, sin stopPropagation).
+- El grid solo delega la acción toggle-favorite; la navegación la maneja el router.
+
+### Foco y teclado
+- `:focus-visible` con outline 3px; nunca se elimina outline sin reemplazo.
+- Al cambiar de ruta, `container.focus({ preventScroll: true })` (no en carga inicial).
+- Orden de Tab lógico: skip link → búsqueda → enlaces → favoritos → cargar más.
+
+### Anuncios aria-live
+- `announce()` en `utils/a11y.js`; se llama en acciones/carga, no en `render()`.
+- Anuncia resultados de búsqueda, errores, 404, paginación y toggle de favoritos.
+
+### Contraste
+- `--color-primary: #2563eb` (5.17:1), `--color-text-muted: #4b5563` (7.0:1), `--color-star: #b45309` (~4.8:1).
+
+### Verificación
+- Lighthouse Accessibility: [tu puntuación]
+- axe DevTools: [0 violaciones / las que queden]
+- Prueba con NVDA/VoiceOver: [resultado breve]
