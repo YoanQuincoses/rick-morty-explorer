@@ -25,8 +25,8 @@ export function createRouter(routeConfig, options = {}) {
     document.addEventListener("click", handleDocumentClick);
     window.addEventListener("popstate", handlePopState);
 
-    // 3. Resolver la ruta inicial (recarga o primer acceso)
-    resolve(window.location.pathname, window.location.search);
+    // 3. Carga inicial: renderizar sin mover el foco.
+    resolve(window.location.pathname, window.location.search, { focus: false});
     //pathname es un string que contiene la ruta de la URL (ej. /character/2)
     //search es un string que contiene los parametros de filtrado o busqueda de la URL (ej. ?q=rick&page=2)
 }
@@ -71,7 +71,7 @@ function parseQuery(search) {
 
 //--------------------------------------------------------------------------------------
 
-function resolve(pathname, search) {
+function resolve(pathname, search, {focus = true} = {}) {
     // 1. Limpiar la vista anterior (desuscripciones, listeners, fetch en vuelo)
     if (typeof currentCleanup === 'function') {
         currentCleanup();
@@ -90,12 +90,15 @@ function resolve(pathname, search) {
     if (typeof result === 'function') {
         currentCleanup = result;
     }
+    if (focus) {
+        container.focus({ preventScroll: true});
+    }
 }
 
 //-------------------------------------------------------------------------------------
 
 function handlePopState() {
-    resolve(window.location.pathname, window.location.search);
+    resolve(window.location.pathname, window.location.search, {focus: true});
 }
 
 //-------------------------------------------------------------------------------------
@@ -122,6 +125,6 @@ export function navigate(path) {
         return;
     }
     history.pushState({}, '', url.pathname + url.search);
-    resolve(url.pathname, url.search); // pushState NO dispara popstate
+    resolve(url.pathname, url.search, {focus: true}); // pushState NO dispara popstate
 }
 //-------------------------------------------------------------------------------------
