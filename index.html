@@ -8,7 +8,20 @@
         <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
     </head> 
     <body>
-        <div id="app"></div>
+        <!--Skip link: primer elemento enfocable con Tab -->>
+        <a href="#app" class="skip-link">Saltar al contenido principal</a>
+        
+        <!--Redion de anuncio para lectores de pantalla (fuera de #app)-->
+        <div 
+            id="sr-announcer" 
+            class="sr-only" 
+            role="status" 
+            aria-live="polite" 
+            aria-atomic="true"
+        ></div>
+        
+        <main id="app" tabindex="-1"></main>
+
         <script type="module" src="/src/main.js"></script>    
     </body>
 </html>
