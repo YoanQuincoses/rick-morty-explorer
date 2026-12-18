@@ -3,6 +3,7 @@
 import { store } from '../store/index.js';
 import { getCharacterById } from '../services/api.js';
 import { isFavorite, toggleFavorite } from '../store/index.js';// Referencia al AbortController de la petición actual (scope del módulo)
+import { announce } from '../utils/a11y.js';
 
 let currentAbortController = null;
 
@@ -20,6 +21,11 @@ export function renderDetail(container, { params }) {
         const wrapper = document.createElement('div');
         wrapper.className = 'detail-view';
         container.appendChild(wrapper);
+        
+        document.title = state.character
+        ? `${state.character.name} - Rick & Morty Explorer`
+        : 'Rick & Morty Explorer';
+        
         // Botón "Volver" siempre visible (excepto en estado de carga inicial quizá)
         wrapper.appendChild(createBackButton());
         switch (viewState) {
@@ -63,9 +69,12 @@ async function loadCharacter(id) {
     });
     try {
         const character = await getCharacterById(id, { signal });
+        
         // Si la petición fue abortada justo después de la respuesta, no hacer nada
         if (signal.aborted) return;
+
         // Actualizar el store con el personaje cargado
+        announce(`${character.name} cargado.`);
         store.setState({
             character,
             loading: false,
@@ -77,6 +86,7 @@ async function loadCharacter(id) {
         if (error.name === 'AbortError') return;
         // Manejar el 404 como un estado específico, no como un error genérico
         if (error.code === 'NOT_FOUND') {
+            announce('Personaje no encontrado.');
             store.setState({
                 character: null,
                 loading: false,
@@ -86,6 +96,7 @@ async function loadCharacter(id) {
             return;
         }
         // Cualquier otro error (red, timeout, 500) es un error real
+        announce('Error al cargar el personaje. Puedes reintentarlo.');
         store.setState({
             character: null,
             loading: false,
@@ -165,17 +176,24 @@ function createCharacterDetail(character) {
     // Información
     const info = document.createElement('div');
     info.className = 'character-detail-info';
+    
     // Nombre + botón de favorito en una fila
     const titleRow = document.createElement('div');
     titleRow.className = 'detail-title-row';
+    
     const name = document.createElement('h1');
     name.textContent = character.name;
     titleRow.appendChild(name);
+    
     const favBtn = document.createElement('button');
+    favBtn.type = 'button';
     favBtn.className = 'favorite-btn detail-favorite-btn';
-    favBtn.setAttribute('aria-pressed', String(isFavorite(character.id)));
+    
+    const fav = isFavorite(character.id);
+    favBtn.setAttribute('aria-pressed', String(fav));
     favBtn.setAttribute('aria-label', `Marcar ${character.name} como favorito`);
-    favBtn.textContent = isFavorite(character.id) ? '★ Favorito' : '☆ Favorito';
+    favBtn.textContent = fav ? '★ Favorito' : '☆ Favorito';
+    
     favBtn.addEventListener('click', () => toggleFavorite(character));
     titleRow.appendChild(favBtn);
     info.appendChild(titleRow);

@@ -2,6 +2,7 @@
 
 import { createStore } from './store.js';
 import { load, save } from '../services/storage.js';
+import { announce } from '../utils/a11y.js';
 
 const FAVORITES_KEY = 'favorites';
 
@@ -32,6 +33,10 @@ export function toggleFavorite(character) {
         : [...favorites, pickCharacterFields(character)];
     store.setState({ favorites: nextFavorites });
     save(FAVORITES_KEY, nextFavorites);  // persistir en cada cambio
+
+    announce(exists 
+        ? `${character.name} eliminado de favoritos.` 
+        : `${character.name} añadido a favoritos.`);
 }
 // Guardamos solo los campos necesarios (no todo el objeto de la API)
 function pickCharacterFields(character) {
