@@ -15,9 +15,16 @@ export function createCharacterCard(character) {
     card.dataset.id = character.id;
     card.dataset.action = 'navigate';  // para event delegation
     
+    const link = document.createElement('a');
+    link.className = 'character-card-link';
+    link.href = `/character/${character.id}`;
+    link.setAttribute('data-link', '');
+    //link.setAttribute('aria-label', `Ver detalle de ${character.name} - ${character.status} - ${character.species}`);
+
     const img = document.createElement('img');
     img.src = character.image;
     img.alt = `Imagen de ${character.name}`;
+    img.setAttribute('aria-hidden', 'true');
     img.loading = 'lazy';
     card.appendChild(img);
     
@@ -31,16 +38,18 @@ export function createCharacterCard(character) {
     const status = document.createElement('p');
     status.textContent = `${character.status} - ${character.species}`;
     info.appendChild(status);
-    card.appendChild(info);
+    link.appendChild(info);
+    card.appendChild(link);
 
-    // Botón de favorito
+    // Botón de favorito: hermano del enlace, no hijo.
     const favBtn = document.createElement('button');
+    const star = isFavorite(character.id) ? '★' : '☆';
     favBtn.className = 'favorite-btn';
     favBtn.dataset.action = 'toggle-favorite';
     favBtn.dataset.id = character.id;
     favBtn.setAttribute('aria-pressed', String(isFavorite(character.id)));
-    favBtn.setAttribute('aria-label', `Marcar ${character.name} como favorito`);
-    favBtn.textContent = isFavorite(character.id) ? '★' : '☆';
+    favBtn.setAttribute('aria-label', `${star} Marcar ${character.name} como favorito`);
+    favBtn.textContent = star;
     card.appendChild(favBtn);
     return card;
 }
