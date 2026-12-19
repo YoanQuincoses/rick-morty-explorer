@@ -340,3 +340,41 @@ Detalle: 1 columna en móvil, 2 columnas (`300px 1fr`) en `>=768px`.
 - `AbortSignal.timeout` mockeado en el test de timeout (fake timers no interceptan el temporizador nativo del host).
 - `vi.hoisted` + `vi.resetModules()` para rehidratar `store/index.js` en cada test.
 - `coverage.include` restringido a `src/{store,services,router,utils}` para no diluir el porcentaje con vistas.
+
+----------------------------------------------------------------------------;
+
+-------------------------------DIA ONCE-------------------------------------
+
+## 13. Día 4 Semana 10 — Tests de router, a11y y characterCard
+
+### Archivos añadidos
+
+- `tests/router/router.test.js`: registro de rutas, params, query, navigate, popstate, cleanup, guardas de click.
+- `tests/utils/a11y.test.js`: announce, foco en main, skip link.
+- `tests/components/characterCard.test.js`: render seguro, aria-pressed con símbolo visible, estructura enlace/botón hermano, XSS.
+
+### Resultados de cobertura (`npx vitest run --coverage`)
+
+- Test Files: 7 passed (7)
+- Tests: 76 passed (76)
+- Duración: 8.74s
+- Cobertura global lógica: 97.64% Stmts | 93.25% Branch | 93.03% Funcs | 99.25% Lines
+  - `store/store.js`: 100%
+  - `store/index.js`: 100%
+  - `services/storage.js`: 100%
+  - `services/api.js`: 96.29% stmts / 100% branch / 75% funcs / 100% lines
+  - `utils/a11y.js`: 100%
+  - `components/characterCard.js`: 100%
+  - `router/router.js`: 95% stmts / 88.37% branch / 90% funcs / 98.11% lines (línea 20 sin cubrir)
+
+### Ramas no cubiertas justificadas
+
+- `router.js` línea 20: rama defensiva por defecto (fallback de `container`/`notFoundHandler` cuando no se pasan `options`); en producción siempre se pasan desde `main.js`.
+- `api.js`: alguna función auxiliar interna no invocada directamente por estar cubierta vía `fetch` mockeado; 100% en líneas y ramas.
+
+### Decisiones técnicas
+
+- `history.back()` no implementado en jsdom: simulado con `history.replaceState` + `PopStateEvent`.
+- Handlers del router testeados con `vi.fn()` (unidad pura).
+- Store mockeado con `vi.mock` en `characterCard.test.js`.
+- `characterCard.test.js` actualizado para reflejar WCAG 2.5.3: botón incluye el símbolo visible en `aria-label`; enlace de tarjeta sin `aria-label` para usar su texto visible como nombre accesible.
