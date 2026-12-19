@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
     appType: 'spa',             //sirve index.html para cualquier ruta (SPA fallback)
@@ -11,11 +11,18 @@ export default defineConfig({
             include:[
                 'src/store/**',
                 'src/services/**',
-                'src/route/**',
+                'src/router/**',
                 'src/utils/**',
+                'src/components/**',
             ],
             exclude: ['src/**/*.test.js'],
             reporter: ['text', 'html'],
+            thresholds: {
+                lines: 70,
+                functions: 70,
+                branches: 70,
+                statements: 70,
+            },
         },
     },
 });
