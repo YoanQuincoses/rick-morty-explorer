@@ -8,6 +8,14 @@ export default defineConfig({
         setupFiles: ['./vitest.setup.js'],
         coverage : {
             provider: 'v8',
+            include:[
+                'src/store/**',
+                'src/services/**',
+                'src/route/**',
+                'src/utils/**',
+            ],
+            exclude: ['src/**/*.test.js'],
+            reporter: ['text', 'html'],
         },
     },
 });
