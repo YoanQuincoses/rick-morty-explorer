@@ -378,3 +378,57 @@ Detalle: 1 columna en móvil, 2 columnas (`300px 1fr`) en `>=768px`.
 - Handlers del router testeados con `vi.fn()` (unidad pura).
 - Store mockeado con `vi.mock` en `characterCard.test.js`.
 - `characterCard.test.js` actualizado para reflejar WCAG 2.5.3: botón incluye el símbolo visible en `aria-label`; enlace de tarjeta sin `aria-label` para usar su texto visible como nombre accesible.
+
+----------------------------------------------------------------------------;
+
+-------------------------------DIA DOCE-------------------------------------
+
+## 14. Día 5 Semana 10 — README
+
+### Estructura del README
+
+1. Title + demo URL + screenshot hero (top of file)
+2. Table of contents
+3. Context (why this project exists)
+4. Features (user + technical)
+5. Stack (with "why" column)
+6. Architecture (folder tree + mermaid flow)
+7. Technical decisions (decisión → alternativa → por qué)
+8. How to run (install, dev, test, build)
+9. Tests (suite breakdown + coverage)
+10. Screenshots
+11. Known limitations (honest list)
+12. What I'd do with more time (prioritized)
+13. What I learned (personal voice, short)
+14. License + Credits
+
+### Decisiones de estilo
+
+- README en inglés (para portfolio internacional).
+- Decisiones técnicas con formato decisión → alternativa descartada → por qué.
+- Limitaciones honestas explícitas (8 puntos).
+- Sin badges decorativos que no pueda verificar.
+
+### Capturas incluidas
+
+- home-desktop.png
+- home-mobile.png
+- detail-desktop.png
+- favorites-desktop.png
+- error-state.png
+- empty-state.png
+
+### Números reales (rellenados)
+
+- Tests: 76 pasando en 7 archivos
+- Coverage global: 97.3%
+- URL demo: https://tu-app.netlify.app
+
+### Verificación
+
+- [ ] README renderizado en GitHub
+- [ ] URL de demo clicable y viva
+- [ ] Todas las imágenes cargan
+- [ ] Mermaid renderiza
+- [ ] No hay placeholders
+- [ ] LICENSE añadido
