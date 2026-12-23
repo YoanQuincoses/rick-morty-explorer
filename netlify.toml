@@ -2,3 +2,14 @@
     from = "/*"
     to = "/index.html"
     status = 200
+
+[build]
+    comand = "npm run build"
+    publish = "dist"
+    environment = { NODE_VERION = "20"}
+
+[build.environment]
+    NPM_FLAGS = "--no-audit --no-fund"
+
+# Las redirects del SPA viven en public/_redirects (no duplicar aqui).
+# Este archivo solo configura el build y el entorno.
